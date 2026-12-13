@@ -1,0 +1,42 @@
+frr# terminal length 0
+frr# show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.2.2
+frr defaults traditional
+hostname frr
+service integrated-vtysh-config
+!
+ip route 0.0.0.0/0 10.0.0.9
+ip route 0.0.0.0/0 10.0.0.10
+!
+interface eth0
+ description CONNECT-TO-FORTIGATE
+ ip address 10.0.0.10/30
+exit
+!
+interface eth1
+ description COONECT-TO-SW1-USERS
+ ip address 192.168.10.1/24
+ ip ospf passive
+exit
+!
+interface eth2
+ description COONNECT-TO-SW2-SERVERS
+ ip address 192.168.20.1/24
+ ip ospf passive
+exit
+!
+interface eth
+exit
+!
+router ospf
+ ospf router-id 1.1.1.1
+ network 10.0.0.8/30 area 0
+ network 192.168.10.0/24 area 0
+ network 192.168.20.0/24 area 0
+exit
+!
+end

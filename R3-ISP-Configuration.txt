@@ -1,0 +1,64 @@
+frr:~# show running-config
+-ash: show: not found
+frr:~# vtysh
+
+Hello, this is FRRouting (version 8.2.2).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+frr# terminal length 0
+frr# show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.2.2
+frr defaults traditional
+hostname frr
+service integrated-vtysh-config
+!
+ip route 192.168.10.0/24 10.0.0.2 200
+ip route 192.168.20.0/24 10.0.0.2 200
+ip route 10.0.0.4/30 10.0.0.2 200
+ip route 10.0.0.8/30 10.0.0.2 200
+ip route 2.2.2.2/32 10.0.0.2 200
+!
+interface eth0
+ description CONNECT-TO-R2-EDGE
+ ip address 10.0.0.1/30
+exit
+!
+interface lo
+ ip address 3.3.3.3/32
+exit
+!
+router bgp 65002
+ bgp router-id 3.3.3.3
+ neighbor 10.0.0.2 remote-as 65001
+ !
+ address-family ipv4 unicast
+  network 3.3.3.3/32
+  neighbor 10.0.0.2 route-map ISP-IMPORT in
+  neighbor 10.0.0.2 route-map ISP-EXPORT out
+ exit-address-family
+exit
+!
+router ospf
+ ospf router-id 3.3.3.3
+ network 3.3.3.3/32 area 0
+ network 10.0.0.0/30 area 0
+exit
+!
+ip prefix-list ISP-OUT seq 10 permit 3.3.3.3/32
+ip prefix-list ISP-IN seq 10 permit 192.168.10.0/24
+ip prefix-list ISP-IN seq 20 permit 192.168.20.0/24
+!
+route-map ISP-EXPORT permit 10
+ match ip address prefix-list ISP-OUT
+exit
+!
+route-map ISP-IMPORT permit 10
+ match ip address prefix-list ISP-IN
+exit
+!
+end
+frr#

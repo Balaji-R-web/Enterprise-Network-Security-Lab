@@ -1,0 +1,299 @@
+FortiGate-LAB # show system interface
+config system interface
+    edit "port1"
+        set vdom "root"
+        set ip 10.0.0.6 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set description "CONNECT-TO-R2-EDGE"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 1
+    next
+    edit "port2"
+        set vdom "root"
+        set ip 192.168.202.2 255.255.255.0
+        set allowaccess ping https ssh snmp
+        set type physical
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 2
+    next
+    edit "port3"
+        set vdom "root"
+        set ip 10.0.0.9 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set description "CONNECT-TO-R1-CORE"
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 7
+    next
+    edit "naf.root"
+        set vdom "root"
+        set type tunnel
+        set src-check disable
+        set snmp-index 3
+    next
+    edit "l2t.root"
+        set vdom "root"
+        set type tunnel
+        set snmp-index 4
+    next
+    edit "ssl.root"
+        set vdom "root"
+        set type tunnel
+        set alias "SSL VPN interface"
+        set snmp-index 5
+    next
+    edit "fortilink"
+        set vdom "root"
+        set fortilink enable
+        set ip 10.255.1.1 255.255.255.0
+        set allowaccess ping fabric
+        set type aggregate
+        set lldp-reception enable
+        set lldp-transmission enable
+        set snmp-index 6
+    next
+end
+
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB #
+FortiGate-LAB # show router static
+config router static
+    edit 1
+        set gateway 10.0.0.5
+        set device "port1"
+    next
+    edit 2
+        set dst 192.168.10.0 255.255.255.0
+        set gateway 10.0.0.10
+        set distance 200
+        set device "port3"
+    next
+    edit 3
+        set dst 192.168.20.0 255.255.255.0
+        set gateway 10.0.0.10
+        set distance 200
+        set device "port3"
+    next
+end
+
+FortiGate-LAB # show router ospf
+config router ospf
+    set router-id 4.4.4.4
+    config area
+        edit 0.0.0.0
+        next
+    end
+    config network
+        edit 1
+            set prefix 10.0.0.4 255.255.255.252
+        next
+        edit 2
+            set prefix 10.0.0.8 255.255.255.252
+        next
+    end
+    config redistribute "connected"
+    end
+    config redistribute "static"
+    end
+    config redistribute "rip"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "isis"
+    end
+end
+
+FortiGate-LAB # show firewall address
+config firewall address
+    edit "EMS_ALL_UNKNOWN_CLIENTS"
+        set uuid c965c21e-f0c5-51f1-1af2-9c6569812de3
+        set type dynamic
+        set sub-type ems-tag
+    next
+    edit "EMS_ALL_UNMANAGEABLE_CLIENTS"
+        set uuid c965cafc-f0c5-51f1-f904-d5e0f80f704d
+        set type dynamic
+        set sub-type ems-tag
+    next
+    edit "none"
+        set uuid c83e8c2c-f0c5-51f1-d3e7-cf89d586ef1d
+        set subnet 0.0.0.0 255.255.255.255
+    next
+    edit "login.microsoftonline.com"
+        set uuid c83e9cc6-f0c5-51f1-d841-360d9bba0be5
+        set type fqdn
+        set fqdn "login.microsoftonline.com"
+    next
+    edit "login.microsoft.com"
+        set uuid c83ea518-f0c5-51f1-7a49-3d9b351051ed
+        set type fqdn
+        set fqdn "login.microsoft.com"
+    next
+    edit "login.windows.net"
+        set uuid c83eab8a-f0c5-51f1-2914-77058faba591
+        set type fqdn
+        set fqdn "login.windows.net"
+    next
+    edit "gmail.com"
+        set uuid c83eb1b6-f0c5-51f1-8261-d786a9884e62
+        set type fqdn
+        set fqdn "gmail.com"
+    next
+    edit "wildcard.google.com"
+        set uuid c83eb792-f0c5-51f1-7eb4-904415b34692
+        set type fqdn
+        set fqdn "*.google.com"
+    next
+    edit "wildcard.dropbox.com"
+        set uuid c83ebd78-f0c5-51f1-8fc5-2022bd29a01c
+        set type fqdn
+        set fqdn "*.dropbox.com"
+    next
+    edit "all"
+        set uuid c95eff38-f0c5-51f1-da1e-9265625eaad9
+    next
+    edit "FIREWALL_AUTH_PORTAL_ADDRESS"
+        set uuid c95f00fa-f0c5-51f1-b4f1-06b6be0f7656
+    next
+    edit "FABRIC_DEVICE"
+        set uuid c95f0230-f0c5-51f1-9335-a655210be122
+        set comment "IPv4 addresses of Fabric Devices."
+    next
+    edit "SSLVPN_TUNNEL_ADDR1"
+        set uuid c96029a8-f0c5-51f1-b80b-9826b4643632
+        set type iprange
+        set start-ip 10.212.134.200
+        set end-ip 10.212.134.210
+    next
+    edit "port2 address"
+        set uuid a1e72e46-f09b-51f1-eb40-9152fb1bf822
+        set type interface-subnet
+        set subnet 192.168.202.0 255.255.255.0
+        set interface "port2"
+    next
+    edit "port3 address"
+        set uuid 97f2a83a-f6d5-51f1-ee98-3ca16dcf92b1
+        set type interface-subnet
+        set subnet 10.0.0.8 255.255.255.252
+        set interface "port3"
+    next
+    edit "USERS-NETWORK"
+        set uuid fc41f6ba-f6d5-51f1-7ae4-2746fb0a019c
+        set subnet 192.168.10.0 255.255.255.0
+    next
+    edit "SERVERS-NETWORK"
+        set uuid fc43ac94-f6d5-51f1-d3e9-7f25e41555f2
+        set subnet 192.168.20.0 255.255.255.0
+    next
+    edit "ISP-LOOPBACK"
+        set uuid fc4438c6-f6d5-51f1-cd10-2963c66d3cce
+        set subnet 3.3.3.3 255.255.255.255
+    next
+    edit "ZABBIX-MONITORING-SERVER"
+        set uuid 70decd54-f6e5-51f1-8c7e-0b1763120854
+        set subnet 192.168.202.10 255.255.255.255
+    next
+    edit "ZABBIX-SERVER-LAN"
+        set uuid ef1125d8-f6f3-51f1-c334-63720da0d0f9
+        set subnet 192.168.20.10 255.255.255.255
+    next
+    edit "R2-EDGE-LOOPBACK"
+        set uuid ef131a14-f6f3-51f1-c3a2-6f70462d2308
+        set subnet 2.2.2.2 255.255.255.255
+    next
+end
+
+FortiGate-LAB # ow firewall addrgrp
+Unknown action 0
+
+FortiGate-LAB # show firewall policy
+config firewall policy
+    edit 1
+        set name "LAN-to-WAN"
+        set uuid 3032cc90-f6c9-51f1-bca6-841269148c93
+        set srcintf "port3"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "INTERNAL-NETWORKS"
+        set dstaddr "ISP-LOOPBACK"
+        set schedule "always"
+        set service "PING"
+        set logtraffic all
+        set nat enable
+    next
+    edit 2
+        set name "DENY-OTHER-TRAFFIC"
+        set uuid eb790150-f6d7-51f1-5f21-cb9d518c85c4
+        set srcintf "port3"
+        set dstintf "port1"
+        set srcaddr "INTERNAL-NETWORKS"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic all
+    next
+    edit 3
+        set name "WAN-to-ZABBIX-WEB"
+        set uuid af8d1d5e-f6da-51f1-79a6-32fd80c85229
+        set srcintf "port1"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "ISP-LOOPBACK"
+        set dstaddr "VIP-ZABBIX-WEB"
+        set schedule "always"
+        set service "HTTP"
+        set logtraffic all
+    next
+end
+
+FortiGate-LAB # show firewall vip
+config firewall vip
+    edit "VIP-ZABBIX-WEB"
+        set uuid 886041e8-f6da-51f1-65bc-a13318b0a6d6
+        set extip 10.0.0.6
+        set mappedip "192.168.20.10"
+        set extintf "port1"
+        set portforward enable
+        set extport 8080
+        set mappedport 80
+    next
+end
+
+FortiGate-LAB # show firewall local-in-policy
+config firewall local-in-policy
+    edit 1
+        set uuid 7977fd46-f6e5-51f1-f1c9-f2d184dd0a7d
+        set intf "port2"
+        set srcaddr "ZABBIX-MONITORING-SERVER"
+        set dstaddr "all"
+        set action accept
+        set service "SNMP"
+        set schedule "always"
+    next
+    edit 2
+        set uuid 86e0510e-f6e5-51f1-63bf-3c1f873218ea
+        set intf "port2"
+        set srcaddr "all"
+        set dstaddr "all"
+        set service "SNMP"
+        set schedule "always"
+    next
+end

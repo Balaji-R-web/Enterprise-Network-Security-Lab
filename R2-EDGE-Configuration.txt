@@ -1,0 +1,62 @@
+frr# terminal length 0
+frr# show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.2.2
+frr defaults traditional
+hostname frr
+service integrated-vtysh-config
+!
+ip route 0.0.0.0/0 10.0.0.1
+ip route 192.168.10.0/24 10.0.0.6 200
+ip route 192.168.20.0/24 10.0.0.6 200
+!
+interface eth0
+ description CONNECT-TO-FORTIGATE
+ ip address 10.0.0.5/30
+exit
+!
+interface eth1
+ description CONNECT-TO-R3-ISP
+ ip address 10.0.0.2/30
+exit
+!
+interface lo
+ ip address 2.2.2.2/32
+exit
+!
+router bgp 65001
+ bgp router-id 2.2.2.2
+ neighbor 10.0.0.1 remote-as 65002
+ !
+ address-family ipv4 unicast
+  network 192.168.10.0/24
+  network 192.168.20.0/24
+  neighbor 10.0.0.1 route-map EDGE-IMPORT in
+  neighbor 10.0.0.1 route-map EDGE-EXPORT out
+ exit-address-family
+exit
+!
+router ospf
+ ospf router-id 2.2.2.2
+ network 2.2.2.2/32 area 0
+ network 10.0.0.0/30 area 0
+ network 10.0.0.4/30 area 0
+exit
+!
+ip prefix-list EDGE-IN seq 10 permit 3.3.3.3/32
+ip prefix-list EDGE-OUT seq 10 permit 192.168.10.0/24
+ip prefix-list EDGE-OUT seq 20 permit 192.168.20.0/24
+!
+route-map EDGE-IMPORT permit 10
+ match ip address prefix-list EDGE-IN
+exit
+!
+route-map EDGE-EXPORT permit 10
+ match ip address prefix-list EDGE-OUT
+exit
+!
+end
+frr#
