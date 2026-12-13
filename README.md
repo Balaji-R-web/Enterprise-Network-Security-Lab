@@ -4,7 +4,7 @@ A hands-on enterprise networking, firewall security and NOC monitoring lab built
 
 ## Architecture
 
-![GNS3 topology](01-GNS3-Topology.png)
+![GNS3 topology](06-Screenshots/01-GNS3-Topology.png)
 
 ```text
 R3-ISP --- R2-EDGE --- FortiGate --- R1-CORE
@@ -31,30 +31,42 @@ R3-ISP --- R2-EDGE --- FortiGate --- R1-CORE
 | User LAN | 192.168.10.0/24 |
 | Server LAN | 192.168.20.0/24 |
 
-[Full IP addressing table](IP-Addressing-Table.xlsx)
+[Full IP addressing table](02-IP-Addressing/IP-Addressing-Table.xlsx)
+
+## Repository structure
+
+| Folder | Contents |
+|---|---|
+| [01-Network-Architecture](01-Network-Architecture/) | Topology |
+| [02-IP-Addressing](02-IP-Addressing/) | IP plan |
+| [03-Router-Switch-Configurations](03-Router-Switch-Configurations/) | FRR captures |
+| [04-Firewall-Configurations](04-Firewall-Configurations/) | FortiGate capture |
+| [05-Zabbix-Monitoring](05-Zabbix-Monitoring/) | NOC evidence |
+| [06-Screenshots](06-Screenshots/) | Practical evidence |
+| [07-Troubleshooting-Reports](07-Troubleshooting-Reports/) | Incident register |
 
 ## Configuration captures
 
-- [Core router](R1-CORE-Configuration.txt)
-- [Edge router](R2-EDGE-Configuration.txt)
-- [ISP router](R3-ISP-Configuration.txt)
-- [FortiGate](FortiGate-Configuration.txt)
+- [Core router](03-Router-Switch-Configurations/R1-CORE-Configuration.txt)
+- [Edge router](03-Router-Switch-Configurations/R2-EDGE-Configuration.txt)
+- [ISP router](03-Router-Switch-Configurations/R3-ISP-Configuration.txt)
+- [FortiGate](04-Firewall-Configurations/FortiGate-Configuration.txt)
 
 These are original lab captures, not production-ready deployment templates. The core capture contains an erroneous default route via its own address (10.0.0.10); the intended next hop is FortiGate at 10.0.0.9. Remove the self-referencing route on the lab device and verify the routing table before exporting a new capture.
 
 ## Monitoring and practical evidence
 
-![NOC dashboard](01-NOC-Dashboard.png)
+![NOC dashboard](05-Zabbix-Monitoring/01-NOC-Dashboard.png)
 
 | Evidence | Screenshot |
 |---|---|
-| Monitored devices | [View](02-Monitored-Devices.png) |
-| UDP packet capture | [View](02-UDP-Packet-Capture.png) |
-| Router failure alert | [View](03-Router-Failure-Alert.png) |
-| Firewall CPU and memory | [CPU](03a-Firewall-CPU.png) / [Memory](03b-Firewall-Memory.png) |
-| Core and ISP monitoring | [Core](04-Core-Router-Monitoring.png) / [ISP](04-ISP-ICMP-Verification.png) |
-| Alert configuration | [Firewall](07-Firewall-Alert-Configuration.png) / [Core](08-Core-Alert-Configuration.png) |
-| Bandwidth | [WAN](09-WAN-Bandwidth.png) / [LAN](10-LAN-Bandwidth.png) |
+| Monitored devices | [View](05-Zabbix-Monitoring/02-Monitored-Devices.png) |
+| UDP packet capture | [View](06-Screenshots/02-UDP-Packet-Capture.png) |
+| Router failure alert | [View](06-Screenshots/03-Router-Failure-Alert.png) |
+| Firewall CPU and memory | [CPU](05-Zabbix-Monitoring/03a-Firewall-CPU.png) / [Memory](05-Zabbix-Monitoring/03b-Firewall-Memory.png) |
+| Core and ISP monitoring | [Core](05-Zabbix-Monitoring/04-Core-Router-Monitoring.png) / [ISP](06-Screenshots/04-ISP-ICMP-Verification.png) |
+| Alert configuration | [Firewall](05-Zabbix-Monitoring/07-Firewall-Alert-Configuration.png) / [Core](05-Zabbix-Monitoring/08-Core-Alert-Configuration.png) |
+| Bandwidth | [WAN](05-Zabbix-Monitoring/09-WAN-Bandwidth.png) / [LAN](05-Zabbix-Monitoring/10-LAN-Bandwidth.png) |
 
 ## Validation and limitations
 
@@ -63,7 +75,7 @@ These are original lab captures, not production-ready deployment templates. The 
 - Floating static fallback uses the same physical path; physical redundancy and uninterrupted traffic were not demonstrated.
 - R2 monitoring, FRR SNMP installation, additional Wireshark analysis, unauthorized SNMP source testing and email notifications remain pending.
 
-See the [troubleshooting and RCA report](RCA-Report.md) for incident-level evidence and limitations.
+See the [troubleshooting and RCA report](07-Troubleshooting-Reports/RCA-Report.md) for incident-level evidence and limitations.
 
 ## Security note
 
